@@ -1,5 +1,7 @@
 import Link from "next/link";
 import UnlockButton from "@/components/UnlockButton";
+import PaywallAnalytics from "@/components/PaywallAnalytics";
+import SignInToUnlockButton from "@/components/SignInToUnlockButton";
 import { peekPlayer } from "@/lib/session";
 import { signInGoogleToPaywall } from "@/lib/actions/auth";
 
@@ -13,6 +15,7 @@ export default async function Paywall() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-4 py-10">
+      <PaywallAnalytics signedIn={signedIn} />
       <div className="paper w-full rounded-sm p-8">
         <div className="label text-[color:var(--color-carbon)]">City Police Department</div>
         <div className="stamp-title mt-2 text-3xl">Unlock the full game</div>
@@ -30,7 +33,7 @@ export default async function Paywall() {
 
         <div className="mt-8">
           {signedIn ? (
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col items-center gap-3">
               <UnlockButton />
               <Link href="/precinct" className="text-xs text-[color:var(--color-carbon)] underline">
                 Maybe later
@@ -44,9 +47,7 @@ export default async function Paywall() {
               </p>
               <div className="flex items-center gap-3">
                 <form action={signInGoogleToPaywall}>
-                  <button className="btn btn--solid px-6 py-3 text-sm">
-                    Sign in to unlock
-                  </button>
+                  <SignInToUnlockButton />
                 </form>
                 <Link href="/precinct" className="text-xs text-[color:var(--color-carbon)] underline">
                   Maybe later

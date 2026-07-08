@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Special_Elite, IBM_Plex_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 // Monochrome retro theme: a sharp monospace carries body, dialogue and labels;
 // a hard-edged typewriter face carries headers. No serif/sans in a 1-bit UI.
@@ -73,6 +76,10 @@ export default function RootLayout({
         <div className="film-grain" aria-hidden />
         {children}
       </body>
+      {/* GA4 loads only when the measurement id is configured (dev stays clean).
+          Enhanced Measurement handles page_view on load + SPA navigations; we send
+          only custom drop-off events via lib/analytics.ts. */}
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }

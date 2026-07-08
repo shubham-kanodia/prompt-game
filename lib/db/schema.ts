@@ -86,6 +86,25 @@ export const entitlements = pgTable("entitlements", {
   grantedAt: timestamp("granted_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/* ── Promo redemptions (one-time unlock codes) ───────────────────── */
+// One row per (code, user) redemption. The per-code use cap lives in
+// content/promos.ts; how many uses are left is counted from these rows. The
+// unique (code, user_id) index stops a single user burning multiple uses.
+export const promoRedemptions = pgTable(
+  "promo_redemptions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    code: text("code").notNull(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    // Null for a free grant; the Whop payment/receipt id for a paid promo.
+    paymentId: text("payment_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique("promo_redemptions_code_user_unique").on(t.code, t.userId)],
+);
+
 /* ── Cases (content lives in /content TS; DB holds metadata only) ─── */
 export const cases = pgTable("cases", {
   slug: text("slug").primaryKey(),

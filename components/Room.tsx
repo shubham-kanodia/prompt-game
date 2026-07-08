@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PublicCase } from "@/lib/game/public";
 import Term from "./Term";
+import { track } from "@/lib/analytics";
 
 interface StartPayload {
   runId: string;
@@ -76,6 +77,8 @@ export default function Room({
   // Diffing base for discovery lines. A ref, NOT the render value: pushing
   // messages inside a setState updater fires twice under StrictMode.
   const pubRef = useRef<PublicCase>(start.case);
+  // Fire `first_question` once per run: activation signal (started vs. actually played).
+  const askedRef = useRef(false);
   const tapeLeft = tapeBudget - tapeUsed;
 
   useEffect(() => {
@@ -147,6 +150,10 @@ export default function Room({
   const send = useCallback(async () => {
     const text = input.trim();
     if (!text || busy || tapeLeft <= 0) return;
+    if (!askedRef.current) {
+      askedRef.current = true;
+      track("first_question", { case_slug: start.case.slug });
+    }
     setBusy(true);
     setInput("");
     pushMsg(active, { id: nextId(), role: "player", text });
@@ -251,6 +258,8 @@ export default function Room({
           whyPass: data.whyPass,
           graderNote: data.graderNote,
         });
+        // Finished the case. `verdict` shows how far they got (AIRTIGHT/CLOSED/FAILED).
+        track("game_complete", { case_slug: start.case.slug, verdict: data.stamp });
         onClosed?.(data.stamp ?? null);
       } catch {
         setReportError("Could not file the report just now. Please try again.");
@@ -675,34 +684,19 @@ function Line({ m, reduceMotion, redact }: { m: Msg; reduceMotion: boolean; reda
 }
 
 function TapeMeter({ used, budget }: { used: number; budget: number }) {
+  // Tape = questions left. Just the count; a 72-cell bar blew out the row.
   const left = budget - used;
-  const cells = 10;
-  const filled = Math.round((left / budget) * cells);
+  const low = left <= 3;
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-baseline gap-2">
       <span className="label text-carbon">
         <Term k="tape">Tape</Term>
       </span>
-      {/* Segment bars on wider screens. Spent tape is a hollow outline. */}
-      <div className="hidden flex-wrap gap-[2px] sm:flex">
-        {Array.from({ length: budget }).map((_, i) => (
-          <span
-            key={i}
-            className="inline-block h-3 w-1.5 border border-white"
-            style={{ background: i < left ? "#fff" : "transparent" }}
-          />
-        ))}
-      </div>
-      {/* Compact block gauge on phones. */}
-      <span className="text-xs sm:hidden">
-        <span className="font-mono tracking-tighter whitespace-nowrap">
-          [{"█".repeat(Math.max(0, filled))}
-          {"░".repeat(Math.max(0, cells - filled))}]
-        </span>
+      <span className="font-mono leading-none whitespace-nowrap">
+        <span className={`text-lg font-bold ${low ? "underline" : ""} text-white`}>{left}</span>
+        <span className="text-sm text-white/50">/{budget}</span>
       </span>
-      <span className="label text-carbon">
-        {left}/{budget}
-      </span>
+      <span className="label text-white/50 hidden sm:inline">left</span>
     </div>
   );
 }

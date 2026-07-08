@@ -51,6 +51,9 @@ export async function POST(req: NextRequest) {
 
   return json({
     runId: run.id,
+    // Whether this call started a fresh run (vs. resumed an open one) — lets the
+    // client distinguish a real "game_start" from a resume in analytics.
+    created,
     tapeUsed: run.tapeUsed,
     tapeBudget: run.tapeBudget,
     status: run.status,

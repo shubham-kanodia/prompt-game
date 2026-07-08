@@ -39,7 +39,7 @@ export default function TermsContent() {
           <h3 className="label mb-1">4. Payment and access</h3>
           <p>
             Unlocking the full game is a one-time payment of 9.99 US dollars, processed by
-            Razorpay. It unlocks every case from level 4 to the finale, raises your daily
+            Whop. It unlocks every case from level 4 to the finale, raises your daily
             limit to five interrogations, and doubles the questions in every case. The unlock
             is tied to your account. Prices and features may change for future purchases, but
             a completed purchase keeps the access it granted.

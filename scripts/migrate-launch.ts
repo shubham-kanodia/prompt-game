@@ -41,6 +41,17 @@ async function main() {
     created_at timestamptz NOT NULL DEFAULT now()
   )`;
 
+  // 2b. Promo redemptions (one-time unlock codes). Unique (code, user_id) so a
+  //     user can't burn multiple uses of one code.
+  await sql`CREATE TABLE IF NOT EXISTS promo_redemptions (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    code text NOT NULL,
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    payment_id text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT promo_redemptions_code_user_unique UNIQUE (code, user_id)
+  )`;
+
   // 3. Drop the removed Daily / Duel / Frame tables.
   await sql`DROP TABLE IF EXISTS daily_results CASCADE`;
   await sql`DROP TABLE IF EXISTS frame_attempts CASCADE`;

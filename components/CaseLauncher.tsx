@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Room from "./Room";
+import { track } from "@/lib/analytics";
 
 // Starts (or resumes) a run via /api/case/start, then hands the payload to the
 // Room. Used by the landing demo (s1c0) and every real case room.
@@ -29,12 +30,24 @@ export default function CaseLauncher({
   useEffect(() => {
     let cancelled = false;
     load(slug, solo)
-      .then((d) => !cancelled && setStart(d))
+      .then((d) => {
+        if (cancelled) return;
+        // Opened/started a case. `created` distinguishes a fresh run from a resume.
+        track("game_start", { case_slug: slug, resumed: !d.created, demo });
+        setStart(d);
+      })
       .catch((e: unknown) => {
         if (cancelled) return;
         if (e instanceof StartError) {
           setError(e.message);
           setUpsell(Boolean(e.upsell));
+          // The player hit a wall. This is the free->paid demand signal.
+          if (e.message === "paywall" || e.message === "daily_limit") {
+            track("paywall_hit", {
+              reason: e.message === "paywall" ? "locked_case" : "daily_limit",
+              case_slug: slug,
+            });
+          }
         } else {
           setError(e instanceof Error ? e.message : "start_failed");
         }

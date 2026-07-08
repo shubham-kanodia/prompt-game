@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { db, users } from "@/lib/db";
 import { peekPlayer } from "@/lib/session";
-import { rankName } from "@/lib/game/ranks";
+import { rankName, rankForXp } from "@/lib/game/ranks";
 import { ensureUsername } from "@/lib/username";
 import UsernameEditor from "@/components/UsernameEditor";
 import Footer from "@/components/Footer";
@@ -23,7 +23,9 @@ export default async function Leaderboard() {
   const myUsername = me ? await ensureUsername(me.id).catch(() => me.username) : null;
 
   const rows = await db.query.users.findMany({
-    where: eq(users.isAnonymous, false),
+    // Real players sign in with Google and always have an email. Requiring one
+    // keeps stray non-anonymous artifacts (no email / no oauth link) off the board.
+    where: and(eq(users.isAnonymous, false), isNotNull(users.email)),
     orderBy: [desc(users.xp)],
     limit: 100,
     columns: { id: true, username: true, name: true, xp: true, badgeRank: true },
@@ -57,7 +59,7 @@ export default async function Leaderboard() {
         ) : (
           <ol className="divide-y divide-[color:var(--color-carbon)]/30">
             {rows.map((r, i) => {
-              const label = r.username || r.name || "Detective";
+              const label = r.username || r.name || "Anonymous";
               const mine = me?.id === r.id;
               return (
                 <li
@@ -73,8 +75,12 @@ export default async function Leaderboard() {
                     {label}
                     {mine && <span className="ml-2 text-[10px] uppercase opacity-70">you</span>}
                   </span>
-                  <span className="label hidden text-[10px] sm:inline" style={{ opacity: 0.8 }}>
-                    {rankName(r.badgeRank)}
+                  {/* Rank derived from points (not the stored badge_rank, which
+                      drifts out of sync). Inherit currentColor so it stays
+                      visible on the highlighted "you" row — .label would force
+                      white text onto the white background. */}
+                  <span className="hidden font-mono text-[10px] uppercase tracking-wide opacity-70 sm:inline">
+                    {rankName(rankForXp(r.xp))}
                   </span>
                   <span className="w-16 shrink-0 text-right font-mono text-xs">{r.xp} pts</span>
                 </li>
