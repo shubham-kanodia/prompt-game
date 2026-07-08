@@ -53,6 +53,10 @@ export default function UnlockButton() {
       const res = await fetch("/api/checkout", { method: "POST" });
       const data = await res.json();
 
+      // Purchases require a signed-in account.
+      if (data.error === "sign_in_required") {
+        return fail("Please sign in first to unlock.");
+      }
       // Stub mode or already owned: no modal.
       if (data.granted) return finish();
       if (!data.orderId) return fail("Checkout is not available right now.");
