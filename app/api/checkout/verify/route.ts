@@ -13,6 +13,9 @@ export const dynamic = "force-dynamic";
 export async function POST(req: NextRequest) {
   const player = await getPlayer();
 
+  // Match the checkout guard: the entitlement is granted to a real account only.
+  if (player.isAnonymous) return json({ error: "sign_in_required" }, 401);
+
   const limited = await rateLimit(req, {
     route: "checkout_verify",
     userId: player.id,

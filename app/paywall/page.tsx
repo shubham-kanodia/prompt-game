@@ -1,9 +1,16 @@
 import Link from "next/link";
 import UnlockButton from "@/components/UnlockButton";
+import { peekPlayer } from "@/lib/session";
+import { signInGoogleToPaywall } from "@/lib/actions/auth";
 
-// The paywall styled as a precinct transfer letter (DOCS §10.1). Stub checkout
-// grants entitlement without a charge; real Stripe drops in later.
-export default function Paywall() {
+export const dynamic = "force-dynamic";
+
+// The paywall styled as a precinct transfer letter. Payment requires a signed-in
+// account so the unlock is tied to an email and recoverable on any device.
+export default async function Paywall() {
+  const player = await peekPlayer();
+  const signedIn = Boolean(player && !player.isAnonymous);
+
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-4 py-10">
       <div className="paper w-full rounded-sm p-8">
@@ -11,9 +18,9 @@ export default function Paywall() {
         <div className="stamp-title mt-2 text-3xl">Unlock the full game</div>
         <div className="mt-6 space-y-4 font-serif leading-relaxed">
           <p>
-            Get access to all the remaining cases. 
-            Unlocking also gives you the 2 player co-op cases, five interrogations a day
-            instead of one, and double the questions in every case.
+            Get access to all the remaining cases. Unlocking also gives you the 2 player
+            co-op cases, five interrogations a day instead of one, and double the questions in
+            every case.
           </p>
           <p className="font-semibold">
             Pay once. $9.99. You get every case from level 4 to the finale, forever. No
@@ -21,11 +28,32 @@ export default function Paywall() {
           </p>
         </div>
 
-        <div className="mt-8 flex items-center gap-3">
-          <UnlockButton />
-          <Link href="/precinct" className="text-xs text-[color:var(--color-carbon)] underline">
-            Maybe later
-          </Link>
+        <div className="mt-8">
+          {signedIn ? (
+            <div className="flex items-center gap-3">
+              <UnlockButton />
+              <Link href="/precinct" className="text-xs text-[color:var(--color-carbon)] underline">
+                Maybe later
+              </Link>
+            </div>
+          ) : (
+            <>
+              <p className="mb-3 text-sm text-[color:var(--color-carbon)]">
+                Sign in first so your unlock is saved to your account and works on every
+                device.
+              </p>
+              <div className="flex items-center gap-3">
+                <form action={signInGoogleToPaywall}>
+                  <button className="btn btn--solid px-6 py-3 text-sm">
+                    Sign in to unlock
+                  </button>
+                </form>
+                <Link href="/precinct" className="text-xs text-[color:var(--color-carbon)] underline">
+                  Maybe later
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </main>

@@ -17,6 +17,10 @@ const CURRENCY = "USD";
 export async function POST(req: NextRequest) {
   const player = await getPlayer();
 
+  // Purchases must be tied to a real account so the unlock is recoverable across
+  // devices and can be matched to a payment for support. No anonymous checkout.
+  if (player.isAnonymous) return json({ error: "sign_in_required" }, 401);
+
   const limited = await rateLimit(req, {
     route: "checkout",
     userId: player.id,
