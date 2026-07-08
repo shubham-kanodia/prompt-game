@@ -31,7 +31,7 @@ export default async function Leaderboard() {
 
   return (
     <>
-    <main className="mx-auto w-full max-w-3xl px-4 pt-8 pb-24">
+    <main className="mx-auto w-full max-w-3xl px-4 pt-8 pb-16">
       <h1 className="stamp-title text-3xl">The Leaderboard</h1>
       <p className="mt-2 text-sm text-[color:var(--color-carbon)]">
         Ranked by points earned closing cases. Every airtight verdict climbs you higher.

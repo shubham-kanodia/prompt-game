@@ -5,7 +5,6 @@ import { CASE_MANIFEST } from "@/content/cases/manifest";
 import { authoredSlugs } from "@/content/cases";
 import { peekPlayer } from "@/lib/session";
 import { hasEntitlement } from "@/lib/entitlement";
-import { rankName } from "@/lib/game/ranks";
 import type { Metadata } from "next";
 import HowToPlay from "@/components/HowToPlay";
 import TypedTitle from "@/components/TypedTitle";
@@ -57,8 +56,8 @@ export default async function Precinct() {
   const seasons = [1, 2, 3];
   return (
     <>
-    <main className="mx-auto min-h-screen max-w-6xl px-4 pt-8 pb-24">
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <main className="mx-auto min-h-screen max-w-6xl px-4 pt-8 pb-16">
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
           <TypedTitle text="The Precinct" className="text-4xl" startDelay={150} />
 
@@ -66,19 +65,11 @@ export default async function Precinct() {
             Pick a case to open. Each one is a new suspect to break.
           </p>
         </div>
-        <div className="text-right text-[color:var(--color-paper)]">
-          <div className="label text-[color:var(--color-bulb)]">
-            {player ? rankName(player.badgeRank) : "Rookie"}
-          </div>
-          <div className="text-xs text-[color:var(--color-carbon)]">
-            {player ? `${player.xp} points` : "no rank yet"}
-          </div>
-          {!owns && (
-            <Link href="/paywall" className="mt-1 inline-block text-xs underline" style={{ color: "var(--color-bulb)" }}>
-              Unlock every case
-            </Link>
-          )}
-        </div>
+        {!owns && (
+          <Link href="/paywall" className="text-xs underline" style={{ color: "var(--color-bulb)" }}>
+            Unlock every case
+          </Link>
+        )}
       </header>
 
       <HowToPlay />
@@ -104,19 +95,19 @@ export default async function Precinct() {
                     isNext ? "border-2 border-[color:var(--color-bulb)]" : ""
                   }`}
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div className="label text-[color:var(--color-carbon)]">
                       Case {c.number}
-                      {isNext && (
-                        <span className="ml-2" style={{ color: "var(--color-bulb)" }}>
-                          ▸ up next
-                        </span>
-                      )}
                     </div>
-                    <div className="label text-[10px] text-[color:var(--color-carbon)]">
+                    <div className="label shrink-0 whitespace-nowrap text-[10px] text-[color:var(--color-carbon)]">
                       Level {c.difficulty}: {c.tape} questions
                     </div>
                   </div>
+                  {isNext && (
+                    <div className="label mt-1 text-[11px]" style={{ color: "var(--color-bulb)" }}>
+                      ▸ up next
+                    </div>
+                  )}
                   <div className="mt-1 font-[family-name:var(--font-special-elite)] text-xl">
                     {c.title}
                   </div>

@@ -10,7 +10,7 @@ export default async function Nav() {
 
   return (
     <nav className="border-b border-[color:var(--color-carbon)]/40">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:justify-between">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <Link href="/" className="stamp-title text-xl">
           CRACKED

@@ -99,7 +99,8 @@ body::after {
     min-height: 44px;
   }
   .term-trigger,
-  .chip {
+  .chip,
+  .tap-sm {
     min-height: 0;
   }
 }
@@ -286,7 +287,7 @@ body::after {
 .stamp-title {
   font-family: var(--font-stamp);
   color: #fff;
-  text-shadow: 2px 2px 0 #000, 3px 3px 0 #fff;
+  text-shadow: 1px 1px 0 #000, 2px 2px 0 #fff;
 }
 
 .stamp-title--slam {

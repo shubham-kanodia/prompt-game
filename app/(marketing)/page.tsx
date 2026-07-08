@@ -34,7 +34,7 @@ export default function Landing() {
       </div>
 
       {/* Content */}
-      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-4 py-16">
+      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-4 py-16 pb-24">
         <div className="flex max-w-xl flex-col items-start text-left">
           <TypedTitle text="CRACKED" className="text-6xl md:text-7xl" />
           <p className="mt-4 max-w-md text-lg">

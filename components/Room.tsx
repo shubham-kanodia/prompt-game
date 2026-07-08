@@ -305,20 +305,20 @@ export default function Room({
             key={s.key}
             onClick={() => setActive(s.key)}
             className={`min-w-0 border bg-black px-3 py-2 text-left ${
-              pub.suspects.length + pub.lockedSuspects.length > 1 ? "flex-none" : "w-full"
+              pub.suspects.length + pub.lockedSuspects.length > 1 ? "w-44 flex-none" : "w-full"
             } ${active === s.key ? "border-2 border-white" : "border-white/40"}`}
           >
-            <span className="text-sm font-semibold text-[color:var(--color-ink)]">{s.name}</span>
-            <div className="max-w-[12rem] truncate text-[10px] text-white/60">{s.identity}</div>
+            <div className="truncate text-sm font-semibold text-[color:var(--color-ink)]">{s.name}</div>
+            <div className="truncate text-[10px] text-white/60">{s.identity}</div>
           </button>
         ))}
         {pub.lockedSuspects.map((s, i) => (
           <div
             key={`locked-${i}`}
-            className="min-w-0 flex-none border border-dashed border-white/40 bg-black px-3 py-2 text-left"
+            className="w-44 min-w-0 flex-none border border-dashed border-white/40 bg-black px-3 py-2 text-left"
           >
-            <div className="text-sm font-semibold text-white/60">░░░░░░</div>
-            <div className="mt-0.5 max-w-[11rem] truncate text-[10px] text-white/60">{s.teaser}</div>
+            <div className="truncate text-sm font-semibold text-white/60">░░░░░░</div>
+            <div className="mt-0.5 truncate text-[10px] text-white/60">{s.teaser}</div>
           </div>
         ))}
       </div>
@@ -365,7 +365,14 @@ export default function Room({
         <section className="paper paper--folder flex h-[calc(100dvh-13.25rem)] max-h-[860px] min-h-[24rem] flex-col rounded-sm md:h-[calc(100dvh-7.5rem)]">
           <header className="flex items-center justify-between gap-2 border-b border-carbon/40 px-4 py-2">
             <div className="min-w-0">
-              <div className="stamp-title truncate text-xl leading-none md:text-2xl">{pub.title}</div>
+              {/* Drop the white offset ghost here: at header size the doubled
+                  stamp shadow reads as blurry duplicate text on phones. */}
+              <div
+                className="stamp-title truncate text-xl leading-none md:text-2xl"
+                style={{ textShadow: "1px 1px 0 #000" }}
+              >
+                {pub.title}
+              </div>
               <div className="label text-carbon mt-1 text-[11px]">
                 Talking to {activeSuspect?.name}
               </div>
@@ -382,7 +389,9 @@ export default function Room({
                   {activeSuspect?.name} is sitting across the table. They are hiding something.
                   Ask a question to begin.
                 </p>
-                <div className="mt-4">
+                {/* Starter chips take a lot of vertical room on phones; keep the
+                    room uncluttered there and offer them only on wider screens. */}
+                <div className="mt-4 hidden md:block">
                   <div className="label mb-2 text-[11px]">Try one of these</div>
                   <div className="flex flex-wrap gap-2">
                     {STARTERS.map((q) => (
@@ -418,7 +427,7 @@ export default function Room({
               <span className="md:hidden">
                 <button
                   onClick={() => setDrawerOpen(true)}
-                  className={`btn px-3 py-2 text-xs ${findingsPulse ? "tty-caret" : ""}`}
+                  className={`btn tap-sm px-2.5 py-1 text-[11px] ${findingsPulse ? "tty-caret" : ""}`}
                 >
                   Findings ({pub.findings.length})
                 </button>
@@ -426,15 +435,17 @@ export default function Room({
               <button
                 onClick={takeLead}
                 disabled={busy || leadTier >= 3}
-                className="btn px-3 py-2 text-xs disabled:opacity-40"
+                className="btn tap-sm px-2.5 py-1 text-[11px] disabled:opacity-40"
                 title="Hints cost points, never money"
               >
                 {leadTier >= 3 ? "No hints left" : "Hint"}
               </button>
+              {/* Full-width on phones so it never crowds the edge; floats right
+                  on desktop. */}
               <button
                 onClick={() => setShowReport(true)}
                 disabled={busy}
-                className="btn btn--solid ml-auto px-4 py-2 text-sm disabled:opacity-50"
+                className="btn btn--solid w-full px-4 py-2 text-sm disabled:opacity-50 sm:ml-auto sm:w-auto"
               >
                 Write your report
               </button>
