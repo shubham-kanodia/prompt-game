@@ -27,7 +27,7 @@ export const GLOSSARY: Record<string, { label: string; text: string }> = {
   },
   report: {
     label: "Your report",
-    text: "How the case ends. Pick who did it, then write how and why in your own words. The wrong name fails the case. The right name with the how and why nailed goes down as airtight.",
+    text: "How the case ends. Pick who you charge, then write how and why in your own words. The wrong name fails the case. The right name with the how and why nailed goes down as airtight.",
   },
 };
 

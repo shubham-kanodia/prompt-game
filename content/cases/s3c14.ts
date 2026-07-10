@@ -70,6 +70,11 @@ export const s3c14: CaseContent = {
       voiceTics: ["calls the detective 'Inspector'", "speaks of the house as 'we'", "pauses before saying the doctor's name"],
       keys: ["saw_roe_cellar", "mentions_notebook", "mentions_cabinet"],
       crossUnlocks: { saw_roe_cellar: "unburdened" },
+      failBeats: [
+        "You charged Mrs Brandt. Thirty years of service, and her only crime was holding the house's secrets a night too long.",
+        "Her silences were loyalty and fear, not guilt. The dispensary key was never on her ring.",
+        "The soft-spoken doctor closes his bag and climbs the stairs, and the Chairman's secret keeps.",
+      ],
     },
   },
   keyDefs: {

@@ -598,7 +598,7 @@ function SummaryModal({ pub, onClose }: { pub: PublicCase; onClose: () => void }
         <p className="text-sm">
           Question people. What they let slip lands in your findings, and when somebody
           new gets named, they are brought in. When you know the story, write your
-          report: who did it, how, and why, in your own words. You have {pub.tape}{" "}
+          report: who you charge, how they did it, and why, in your own words. You have {pub.tape}{" "}
           questions.
         </p>
 
@@ -730,7 +730,7 @@ function ReportSheet({
           sergeant reads every word. Filing ends the case.
         </p>
 
-        <div className="label text-carbon mt-4 mb-1">Who did it?</div>
+        <div className="label text-carbon mt-4 mb-1">Who do you charge?</div>
         <div className="flex flex-col gap-1">
           {pub.who.map((c) => (
             <label key={c.key} className="flex items-center gap-2 text-sm">

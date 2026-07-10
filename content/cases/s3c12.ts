@@ -80,6 +80,11 @@ export const s3c12: CaseContent = {
       seat: 2,
       keys: ["mentions_summons", "admits_key", "admits_absence"],
       crossUnlocks: { mentions_summons: "key_ledger" },
+      failBeats: [
+        "You charged Marta for the whole crime, when all she ever held was the door.",
+        "A key lent on instruction, an absence covered on instruction. The hands that closed around Poole were never hers.",
+        "Aldric watches her taken and says nothing. A servant of this house does as the house instructs.",
+      ],
     },
   },
   keyDefs: {

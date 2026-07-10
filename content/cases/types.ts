@@ -47,6 +47,11 @@ export interface SuspectContent {
   /** what the player sees before the unlock, e.g. "A tall fair man in a grey
    *  coat. No name yet." Required if hiddenUntil is set. */
   teaser?: string;
+  /** verdict copy when THIS suspect is accused and wrong. Author it for
+   *  reasonable-but-wrong accusations (the literal doer when the answer is
+   *  the orderer, a complicit hand, a frightened witness) so the failure
+   *  explains itself; falls back to verdictBeats.failed when absent. */
+  failBeats?: string[];
 }
 
 /** A finding: one entry in the case file the player builds. Findings replace
@@ -69,8 +74,11 @@ export interface Solution {
   how: string;
   why: string;
   /** WHO options that are not interviewable suspects (an off-screen
-   *  mastermind, a no-charge outcome). They appear once their flag is set. */
-  extraWho?: { key: string; label: string; revealedBy: FlagKey }[];
+   *  mastermind, a no-charge outcome). They appear once their flag is set.
+   *  `failBeats`: verdict copy when this entry is accused and wrong — for
+   *  decoys the player could reasonably name (falls back to
+   *  verdictBeats.failed when absent). */
+  extraWho?: { key: string; label: string; revealedBy: FlagKey; failBeats?: string[] }[];
 }
 
 export interface CaseContent {

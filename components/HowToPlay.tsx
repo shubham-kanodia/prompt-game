@@ -16,7 +16,7 @@ const STEPS = [
   {
     n: "3",
     title: "Write your report",
-    body: "Name who did it, then write how and why in your own words. The right story, well told, closes the case airtight.",
+    body: "Name who you charge, then write how and why in your own words. The right story, well told, closes the case airtight.",
   },
 ];
 

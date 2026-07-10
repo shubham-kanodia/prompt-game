@@ -46,6 +46,11 @@ export const s1c5: CaseContent = {
       seat: 1,
       keys: ["surrenders_ledger", "names_wren", "insists_wrong_facts"],
       crossUnlocks: { confirms_wren: "name_given" },
+      failBeats: [
+        "You charged the man somebody tried to drown, for the jobs in his own ledger.",
+        "'...Wrong page,' the Collector says, and closes his eyes. The hand that held the money was never his.",
+        "The fixer who put him in the harbour collects again, and his name stays off every file.",
+      ],
     },
     smoky: {
       name: "Smoky Bill Harrow",
@@ -69,6 +74,11 @@ export const s1c5: CaseContent = {
       seat: 2,
       keys: ["admits_arson", "confirms_wren", "scoffs_at_threats"],
       crossUnlocks: { surrenders_ledger: "ledger_shown" },
+      failBeats: [
+        "Smoky takes the arson charge grinning. 'Bad bet, friend. You put your money on the hands, not the wallet.'",
+        "The fire was his work, but the job was never his. Nobody answers for the harbour.",
+        "The fixer who bought the fire and ordered the drowning keeps his name out of every file.",
+      ],
     },
   },
   keyDefs: {

@@ -68,6 +68,11 @@ export const s2c9: CaseContent = {
       voiceTics: ["guarded", "watches the door"],
       keys: ["admits_self_defence", "mentions_menace"],
       crossUnlocks: { admits_self_defence: "told_truth" },
+      failBeats: [
+        "You put the killing on Nina. The doctor's report, the purser's book, the grab on the stair: every page of it said self-defence, and you filed it as murder.",
+        "Elias stands up shouting that it was him after all. A father's borrowed guilt, spent for nothing.",
+        "A girl who only wanted her arm back goes into a cell, and the man who menaced her is mourned like a judge.",
+      ],
       hiddenUntil: "mentions_daughter",
       teaser: "Someone Elias would sooner hang than name. He is shielding them the way a man shields a match in the wind.",
     },

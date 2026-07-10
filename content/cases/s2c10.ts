@@ -54,6 +54,11 @@ export const s2c10: CaseContent = {
         knows_your_cases: "network_proven",
         admits_network: "client_cornered",
       },
+      failBeats: [
+        "You filed Wren, and Wren is guilty. It is not enough. The charge goes upstairs, and for the third time in two seasons it dies on a desk.",
+        "He is almost sympathetic as the cuffs come off. 'You had the right man, detective. You simply never asked whose man I was.'",
+        "The name at the top stays a rumour.",
+      ],
     },
   },
   keyDefs: {

@@ -41,6 +41,11 @@ export const s2c7: CaseContent = {
       tier: 3,
       voiceTics: ["everything is odds and spreads", "'the house doesn't comment'"],
       keys: ["mentions_hugo_recount", "admits_second_books", "names_locked_door"],
+      failBeats: [
+        "You charged the numbers girl. She prices it without blinking: 'Long odds, detective. The house never touched him.'",
+        "Vera kept the second book, and she will answer for the columns. But the counting-room key was signed to another hand.",
+        "The man who turned it deals on, smooth as ever, and calls the next detective 'friend' too.",
+      ],
     },
     anton: {
       name: "Anton Reyes",

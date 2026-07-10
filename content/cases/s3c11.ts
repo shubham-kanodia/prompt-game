@@ -69,6 +69,11 @@ export const s3c11: CaseContent = {
       voiceTics: ["proud of the cellar", "nervous when pressed"],
       keys: ["boasts_cellar", "admits_smuggling"],
       crossUnlocks: { admits_smuggling: "caught_out" },
+      failBeats: [
+        "You charged the wine steward. He smuggled bottles and tobacco, and he will answer for a hole in the wall, not for a hand on the glass.",
+        "The poison rode in with his case; it was poured by somebody who dined upstairs.",
+        "Ines watches them lead Emil out and almost smiles. 'The scapegoat chapter,' she says. 'I have written it twice.'",
+      ],
     },
   },
   keyDefs: {

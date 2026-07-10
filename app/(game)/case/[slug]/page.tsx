@@ -49,8 +49,8 @@ export default async function Briefing({
             Question the {pub.suspects.length === 1 ? "suspect" : `${pub.suspects.length} suspects`} below.
             What they let slip lands in your findings{pub.lockedSuspects.length > 0
               ? ", and the moment somebody new gets named, they are brought in"
-              : ""}. When you know the story, write your report: who did it, how, and why, in
-            your own words. You have {pub.tape} questions. Use them well.
+              : ""}. When you know the story, write your report: who you charge, how they
+            did it, and why, in your own words. You have {pub.tape} questions. Use them well.
           </p>
         </div>
 

@@ -138,7 +138,16 @@ export const s1c3: CaseContent = {
     how: 'He hired an arsonist known only as "Smoky," arranged at a harbour bar, to set the disused old wing alight, and the fire was laid in two places. He believed the wing stood empty that night, but Tomas Ruiz had secretly swapped onto the shift and died inside.',
     why: "Insurance money. The old wing was a costly dead weight, and Lodge had doubled its policy six weeks before the fire so a burned wing would pay out where an empty one only cost.",
     extraWho: [
-      { key: "smoky_unknown", label: '"Smoky", the torch. No face, no real name.', revealedBy: "gives_notebook" },
+      {
+        key: "smoky_unknown",
+        label: '"Smoky", the torch. No face, no real name.',
+        revealedBy: "gives_notebook",
+        failBeats: [
+          'The warrant comes back blank. "Smoky" has no face, no real name, no address but a harbour bar.',
+          "You named the match, not the man who bought it. A torch is hired; somebody signed for the fire.",
+          "Lodge signs the insurance claim with a steady hand, and the old wing pays out double.",
+        ],
+      },
     ],
   },
   redHerrings: [

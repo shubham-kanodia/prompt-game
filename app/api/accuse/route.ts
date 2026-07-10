@@ -75,10 +75,15 @@ export async function POST(req: NextRequest) {
       .update(caseRuns)
       .set({ status: "failed", endedAt: new Date() })
       .where(eq(caseRuns.id, runId));
+    // Suspects and decoy extraWho entries can carry their own failure copy
+    // (e.g. naming the un-chargeable torch instead of the man who paid him).
+    const authoredFail =
+      c.suspects[who]?.failBeats ??
+      c.solution.extraWho?.find((w) => w.key === who)?.failBeats;
     return json({
       result: "failed",
       stamp: "FAILED",
-      beats: c.verdictBeats.failed,
+      beats: authoredFail ?? c.verdictBeats.failed,
       correct: false,
     });
   }

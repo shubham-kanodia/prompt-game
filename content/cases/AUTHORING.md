@@ -78,6 +78,18 @@ that captures the core. Non-suspect answers (an off-screen mastermind, a
 no-charge outcome, the Case 15 deal) are `extraWho`, appearing once their
 `revealedBy` flag is set. `forkEnding` also carries `revealedBy`.
 
+## failBeats (wrong-accusation copy)
+
+Both suspects and `extraWho` entries take an optional `failBeats: string[]`.
+When that person is accused and wrong, these beats replace the generic
+`verdictBeats.failed`. Author them for every reasonable-but-wrong
+accusation — the literal doer when the answer is the orderer (Case 3's
+Smoky, Case 5's arsonist), a complicit hand (Vera's second books), a
+covered-for sibling (Marta's key), a frightened witness (Mrs Brandt) — so
+the failure explains WHY that charge does not stick instead of showing
+copy written for a different mistake. Keep `verdictBeats.failed` written
+for the remaining wrong options.
+
 ## Leads
 
 Tier 1 nudges who to talk to and how. Tier 2 names the question that opens
